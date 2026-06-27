@@ -123,12 +123,17 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
-// ── Iniciar servidor (Apenas em ambientes tradicionais, não Serverless) ────
+// ── Iniciar servidor (Render.com, VPS, PM2 — ambientes tradicionais) ───────
 if (!process.env.VERCEL) {
-  app.listen(PORT, () => {
-    console.log(`\n✅ WhatsApp Agent Tracker rodando em http://localhost:${PORT}`);
-    console.log(`   Webhook URL: https://SEU_DOMINIO/webhook`);
-    console.log(`   Login padrão: admin@empresa.com / admin123\n`);
+  db.initDb().then(() => {
+    app.listen(PORT, () => {
+      console.log(`\n✅ WhatsApp Agent Tracker rodando na porta ${PORT}`);
+      console.log(`   Webhook URL: https://SEU_DOMINIO/webhook`);
+      console.log(`   Login padrão: admin@empresa.com / admin123\n`);
+    });
+  }).catch(err => {
+    console.error('❌ Erro fatal ao inicializar banco de dados:', err);
+    process.exit(1);
   });
 }
 

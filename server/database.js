@@ -9,7 +9,7 @@ const bcrypt  = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 
 const isVercel = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_VERSION;
-const DATA_DIR = isVercel ? '/tmp/data' : path.resolve(__dirname, '..', 'data');
+const DATA_DIR = process.env.DATA_DIR || (isVercel ? '/tmp/data' : path.resolve(__dirname, '..', 'data'));
 const DB_FILE  = path.join(DATA_DIR, 'tracker.db');
 
 let SQL = null;  // sql.js module

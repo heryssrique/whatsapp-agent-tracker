@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: whatsapp-agent-tracker
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      - key: VERIFY_TOKEN
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true

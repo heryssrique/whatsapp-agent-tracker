@@ -189,6 +189,24 @@ whatsapp-agent-tracker/
 
 ---
 
+## ☁️ Deploy no Render.com (Recomendado Gratuito 24/7)
+
+O projeto possui suporte nativo a **Blueprint** do Render:
+
+1. Acesse [dashboard.render.com](https://dashboard.render.com) e conecte seu GitHub
+2. Clique em **"New"** → **"Blueprint"**
+3. Selecione o repositório `whatsapp-agent-tracker`
+4. O Render detectará automaticamente o arquivo `render.yaml` e pedirá apenas para preencher:
+   - `WHATSAPP_TOKEN`
+   - `PHONE_NUMBER_ID`
+5. Clique em **Apply**
+
+> ✨ **Vantagem do Blueprint:** O Render gera automaticamente valores aleatórios ultraseguros para o `VERIFY_TOKEN` e `SESSION_SECRET`. Após o deploy, basta ir nas configurações do serviço no Render para copiar o `VERIFY_TOKEN` gerado e colar no Webhook da Meta!
+
+*(O arquivo `data/tracker.db` é salvo nativamente no disco da instância).*
+
+---
+
 ## ▲ Deploy no Vercel (Serverless)
 
 O projeto está 100% preparado para ser hospedado no Vercel:

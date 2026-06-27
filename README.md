@@ -189,6 +189,21 @@ whatsapp-agent-tracker/
 
 ---
 
+## ▲ Deploy no Vercel (Serverless)
+
+O projeto está 100% preparado para ser hospedado no Vercel:
+
+1. Instale a CLI ou conecte seu repositório no painel da [vercel.com](https://vercel.com)
+2. Clique em **"Add New Project"** → Importe `whatsapp-agent-tracker`
+3. Em **Environment Variables**, adicione as variáveis do seu `.env`
+4. Clique em **Deploy**
+
+> ⚠️ **Nota importante sobre Serverless (Vercel):**  
+> Como funções Serverless possuem um sistema de arquivos efêmero (somente leitura), no Vercel o banco SQLite é salvo no diretório `/tmp`. Isso significa que as conversas e mensagens cadastradas são **reiniciadas** caso as instâncias entrem em repouso (*cold start*).  
+> 👉 **Para persistência permanente 24/7 gratuita** sem alterar o código, recomendamos fazer o deploy em serviços tradicionais de containers como **[Render.com](https://render.com)**, **[Railway](https://railway.app)** ou **[Fly.io](https://fly.io)**, onde o arquivo `data/tracker.db` é salvo em disco de forma permanente.
+
+---
+
 ## 🔒 Segurança em Produção
 
 - Troque `SESSION_SECRET` por uma string aleatória longa

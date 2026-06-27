@@ -8,7 +8,8 @@ const path    = require('path');
 const bcrypt  = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 
-const DATA_DIR = path.resolve(__dirname, '..', 'data');
+const isVercel = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_VERSION;
+const DATA_DIR = isVercel ? '/tmp/data' : path.resolve(__dirname, '..', 'data');
 const DB_FILE  = path.join(DATA_DIR, 'tracker.db');
 
 let SQL = null;  // sql.js module
@@ -41,8 +42,10 @@ async function initDb() {
   seedAdmin();
   persistDb(); // Salva o arquivo inicial
 
-  // Persiste a cada 5 segundos automaticamente
-  setInterval(persistDb, 5000);
+  // Persiste a cada 5 segundos automaticamente (exceto no Vercel Serverless)
+  if (!isVercel) {
+    setInterval(persistDb, 5000);
+  }
 
   console.log('[DB] Banco SQLite inicializado em:', DB_FILE);
   return db;

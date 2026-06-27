@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+
+# Banco de dados local
+data/
+
+# Variáveis de ambiente (contém segredos!)
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

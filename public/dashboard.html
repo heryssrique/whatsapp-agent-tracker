@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — WhatsApp Agent Tracker</title>
+  <meta name="description" content="Painel de atendimento WhatsApp Business com identificação de atendentes por mensagem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon logo-icon--sm">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.656 1.438 5.167L2 22l4.833-1.438A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill="url(#lg2)"/>
+            <path d="M16.5 14.5c-.25.688-1.438 1.313-1.938 1.375-.5.063-1.125.125-3.375-.625C9 14.5 7.375 12.063 7.25 11.875c-.125-.188-1-1.313-1-2.5s.625-1.813.875-2.063c.25-.25.563-.313.75-.313.188 0 .375 0 .5.063.188.063.438.188.688.813.25.625.813 2 .875 2.125.063.125.125.313.063.5-.063.188-.125.313-.25.5-.125.188-.25.375-.375.5-.125.125-.25.313-.125.563.125.25.563 1.063 1.25 1.688.875.813 1.563 1.063 1.813 1.188.25.125.375.063.5-.063.125-.125.563-.625.688-.813.125-.188.25-.125.438-.063.188.063 1.188.563 1.375.688.188.125.313.188.375.313.063.063.063.625-.188 1.313z" fill="white"/>
+            <defs><linearGradient id="lg2" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#25D366"/><stop offset="1" stop-color="#128C7E"/></linearGradient></defs>
+          </svg>
+        </div>
+        <span>Agent Tracker</span>
+      </div>
+
+      <div class="sidebar-agent" id="sidebarAgent">
+        <div class="agent-avatar" id="myAvatar">?</div>
+        <div class="agent-info">
+          <span class="agent-name" id="myName">Carregando...</span>
+          <span class="agent-status online">Online</span>
+        </div>
+        <button class="btn-icon" id="logoutBtn" title="Sair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-chip">
+        <span class="stat-value" id="statOpen">—</span>
+        <span class="stat-label">Abertas</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-value" id="statToday">—</span>
+        <span class="stat-label">Hoje</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-value" id="statTotal">—</span>
+        <span class="stat-label">Total</span>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="conv-filters">
+      <button class="filter-btn active" data-filter="all" id="filterAll">Todas</button>
+      <button class="filter-btn" data-filter="open" id="filterOpen">Abertas</button>
+      <button class="filter-btn" data-filter="pending" id="filterPending">Pendente</button>
+      <button class="filter-btn" data-filter="closed" id="filterClosed">Fechadas</button>
+    </div>
+
+    <!-- Search -->
+    <div class="conv-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Buscar conversa..." />
+    </div>
+
+    <!-- Lista de conversas -->
+    <div class="conv-list" id="convList">
+      <div class="conv-list-loading">
+        <div class="skeleton-item"></div>
+        <div class="skeleton-item"></div>
+        <div class="skeleton-item"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── CHAT AREA ────────────────────────────────────────────────────────── -->
+  <main class="chat-area" id="chatArea">
+    <!-- Empty state -->
+    <div class="chat-empty" id="chatEmpty">
+      <div class="empty-icon">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" fill="url(#emptyGrad)" opacity="0.15"/>
+          <path d="M32 14C22.06 14 14 22.06 14 32c0 3.78 1.19 7.29 3.2 10.17L14 50l7.83-3.2A17.94 17.94 0 0032 50c9.94 0 18-8.06 18-18S41.94 14 32 14z" fill="url(#emptyGrad2)"/>
+          <defs>
+            <linearGradient id="emptyGrad" x1="2" y1="2" x2="62" y2="62"><stop stop-color="#25D366"/><stop offset="1" stop-color="#128C7E"/></linearGradient>
+            <linearGradient id="emptyGrad2" x1="14" y1="14" x2="50" y2="50"><stop stop-color="#25D366"/><stop offset="1" stop-color="#128C7E"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h2>Selecione uma conversa</h2>
+      <p>Escolha uma conversa na lista à esquerda para visualizar as mensagens e o atendente responsável.</p>
+    </div>
+
+    <!-- Chat ativo -->
+    <div class="chat-active hidden" id="chatActive">
+      <!-- Header do chat -->
+      <header class="chat-header">
+        <div class="chat-header-info">
+          <div class="customer-avatar" id="customerAvatar">C</div>
+          <div>
+            <h2 class="customer-name" id="customerName">—</h2>
+            <p class="customer-phone" id="customerPhone">—</p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <div class="assigned-badge" id="assignedBadge" title="Atendente responsável">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+            </svg>
+            <span id="assignedName">Não atribuída</span>
+          </div>
+          <div class="assign-wrapper">
+            <select id="assignSelect" class="assign-select" title="Atribuir atendente">
+              <option value="">Atribuir a...</option>
+            </select>
+          </div>
+          <button class="btn-icon btn-icon--danger" id="closeConvBtn" title="Fechar conversa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mensagens -->
+      <div class="messages-container" id="messagesContainer">
+        <div class="messages-list" id="messagesList"></div>
+      </div>
+
+      <!-- Input de envio -->
+      <div class="message-input-area">
+        <div class="input-toolbar">
+          <span class="sending-as">
+            Enviando como: <strong id="sendingAs">—</strong>
+          </span>
+        </div>
+        <form class="message-form" id="messageForm">
+          <div class="textarea-wrapper">
+            <textarea
+              id="messageInput"
+              placeholder="Digite uma mensagem..."
+              rows="1"
+              maxlength="4096"
+            ></textarea>
+          </div>
+          <button type="submit" class="send-btn" id="sendBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── INFO PANEL ───────────────────────────────────────────────────────── -->
+  <aside class="info-panel" id="infoPanel">
+    <div class="info-panel-header">
+      <h3>Detalhes</h3>
+      <button class="btn-icon" id="toggleInfoPanel" title="Fechar painel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="info-section">
+      <h4>Cliente</h4>
+      <div class="info-field"><label>Nome</label><span id="infoName">—</span></div>
+      <div class="info-field"><label>Telefone</label><span id="infoPhone">—</span></div>
+      <div class="info-field"><label>Status</label><span id="infoStatus">—</span></div>
+      <div class="info-field"><label>Início</label><span id="infoCreated">—</span></div>
+    </div>
+
+    <div class="info-section">
+      <h4>Atendimento</h4>
+      <div class="info-field"><label>Responsável</label><span id="infoAgent">—</span></div>
+      <div class="info-field"><label>Mensagens</label><span id="infoMsgCount">—</span></div>
+      <div class="info-field"><label>Última msg.</label><span id="infoLastMsg">—</span></div>
+    </div>
+
+    <div class="info-section">
+      <h4>Histórico de Atendentes</h4>
+      <div id="agentHistory" class="agent-history-list">
+        <p class="empty-text">Nenhum dado disponível</p>
+      </div>
+    </div>
+
+    <!-- Admin panel -->
+    <div class="info-section admin-only hidden" id="adminSection">
+      <h4>Administração</h4>
+      <button class="btn-secondary btn-full" id="managAgentsBtn">
+        Gerenciar Atendentes
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MODAL: Gerenciar Atendentes ─────────────────────────────────────── -->
+  <div class="modal-overlay hidden" id="agentsModal">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h3>Gerenciar Atendentes</h3>
+        <button class="btn-icon" id="closeAgentsModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="agentsList" class="agents-table-wrap"></div>
+        <hr class="modal-divider"/>
+        <h4>Adicionar Atendente</h4>
+        <form id="addAgentForm" class="add-agent-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newAgentName">Nome</label>
+              <input type="text" id="newAgentName" placeholder="Nome completo" required />
+            </div>
+            <div class="form-group">
+              <label for="newAgentEmail">E-mail</label>
+              <input type="email" id="newAgentEmail" placeholder="email@empresa.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newAgentPwd">Senha</label>
+              <input type="password" id="newAgentPwd" placeholder="Mínimo 6 caracteres" required minlength="6" />
+            </div>
+            <div class="form-group">
+              <label for="newAgentColor">Cor</label>
+              <input type="color" id="newAgentColor" value="#6366f1" />
+            </div>
+            <div class="form-group">
+              <label for="newAgentRole">Função</label>
+              <select id="newAgentRole">
+                <option value="agent">Atendente</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+          </div>
+          <div id="addAgentError" class="alert-error hidden"></div>
+          <button type="submit" class="btn-primary">Cadastrar Atendente</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ────────────────────────────────────────────────────────────── -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/dashboard.js" type="module"></script>
+</body>
+</html>
